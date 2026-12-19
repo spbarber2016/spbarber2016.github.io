@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Free Credits — So Phorn Studio (SP STUDIO)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-glow-1: rgba(56, 189, 248, 0.14);
+      --bg-glow-2: rgba(245, 158, 11, 0.12);
+      --card-bg: rgba(30, 41, 59, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-gold: #f59e0b;
+      --accent-gold-hover: #fbbf24;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Segoe UI', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 20%, var(--bg-glow-1), transparent 40%),
+        radial-gradient(circle at 85% 80%, var(--bg-glow-2), transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 16px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--accent-gold-hover); }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff, #fde68a, var(--accent-gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .stats-bar strong { color: var(--accent-gold-hover); }
+
+    .server-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .server-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .server-btn:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .server-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .server-info {
+      text-align: left;
+    }
+
+    .server-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .server-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge-reward {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-gold);
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .code-box {
+      display: none;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .code-box.show { display: block; }
+
+    .code-label {
+      font-size: 13px;
+      color: #a7f3d0;
+      margin-bottom: 8px;
+    }
+
+    .code-value {
+      font-family: 'Courier New', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px dashed rgba(16, 185, 129, 0.5);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 10px 22px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-green);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .copy-btn:hover { opacity: 0.9; }
+
+    .note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← ត្រឡប់ទៅទំព័រដើម</a>
+    <h1>🎁 យក Credit ឥតគិតថ្លៃ</h1>
+    <p class="subtitle">ជ្រើសរើស Server ណាមួយដើម្បីមើលពាណិជ្ជកម្ម និងទទួលកូដ <strong>+2 Credits</strong></p>
+
+    <div class="stats-bar">
+      <span>កម្រិតប្រចាំថ្ងៃ៖</span>
+      <span><strong id="dailyUsed">0</strong> / 6 ដង (<strong id="creditsEarned">0</strong> / 12 Credits)</span>
+    </div>
+
+    <div class="server-list">
+      <button class="server-btn" id="btn-s1" onclick="watchAd(1)">
+        <div class="server-info">
+          <span class="server-title">⚡ Server 1 (Adsterra)</span>
+          <span class="server-meta" id="meta-s1">នៅសល់ 2 / 2 ដងថ្ងៃនេះ</span>
+        </div>
+        <span class="badge-reward">+2 Credits</span>
+      </button>
+
+      <button class="server-btn" id="btn-s2" onclick="watchAd(2)">
+        <div class="server-info">
+          <span class="server-title">🚀 Server 2 (Monetag)</span>
+          <span class="server-meta" id="meta-s2">នៅសល់ 2 / 2 ដងថ្ងៃនេះ</span>
+        </div>
+        <span class="badge-reward">+2 Credits</span>
+      </button>
+
+      <button class="server-btn" id="btn-s3" onclick="watchAd(3)">
+        <div class="server-info">
+          <span class="server-title">💎 Server 3 (បម្រុង)</span>
+          <span class="server-meta" id="meta-s3">នៅសល់ 2 / 2 ដងថ្ងៃនេះ</span>
+        </div>
+        <span class="badge-reward">+2 Credits</span>
+      </button>
+    </div>
+
+    <div class="code-box" id="codeBox">
+      <div class="code-label">✅ ទទួលបាន +2 Credits! សូម Copy កូដខាងក្រោមទៅ Paste ក្នុង SP Studio៖</div>
+      <div class="code-value" id="rewardCode">SP2-XXXXXX</div>
+      <button class="copy-btn" onclick="copyCode()">📋 Copy កូដ</button>
+    </div>
+
+    <p class="note">
+      បន្ទាប់ពីចុច ១ ដង ប៊ូតុងនោះនឹងរង់ចាំ 60 វិនាទី — អ្នកអាចប្តូរទៅចុច Server ផ្សេងទៀតបានភ្លាមៗ!
+    </p>
+        <div style="text-align: center; margin-top: 16px;">
+      <a href="https://t.me/Sophorn22" target="_blank" rel="noopener"
+         style="display: inline-block; padding: 9px 18px; border-radius: 999px;
+                background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+                color: #38bdf8; text-decoration: none; font-size: 13px; font-weight: 600;">
+        💬 ទាក់ទង Telegram ទិញ Pro / ជំនួយ
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // ដាក់ Direct Link ពាណិជ្ជកម្មពិតរបស់អ្នកនៅត្រង់នេះ៖
+    // =========================================================================
+    const AD_LINKS = {
+      1: "https://example.com/adsterra-direct-link", // ជំនួសដោយ Link Adsterra
+      2: "https://example.com/monetag-direct-link",  // ជំនួសដោយ Link Monetag
+      3: "https://example.com/backup-direct-link"    // ជំនួសដោយ Link បម្រុង (HilltopAds/ShrinkMe)
+    };
+
+    const MAX_PER_SERVER = 2;
+    const COOLDOWN_SECONDS = 60;
+    const TODAY = new Date().toISOString().slice(0, 10);
+    const STORAGE_KEY = "sp_reward_state_" + TODAY;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        counts: { 1: 0, 2: 0, 3: 0 },
+        cooldownUntil: { 1: 0, 2: 0, 3: 0 }
+      };
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function generateRewardCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let rand = "";
+      for (let i = 0; i < 6; i++) {
+        rand += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return "SP2-" + rand;
+    }
+
+    function updateUI() {
+      const state = loadState();
+      const now = Date.now();
+      let totalUsed = 0;
+
+      [1, 2, 3].forEach((id) => {
+        const used = state.counts[id] || 0;
+        const left = Math.max(0, MAX_PER_SERVER - used);
+        totalUsed += used;
+
+        const btn = document.getElementById("btn-s" + id);
+        const meta = document.getElementById("meta-s" + id);
+        const cdLeft = Math.ceil(((state.cooldownUntil[id] || 0) - now) / 1000);
+
+        if (left <= 0) {
+          btn.disabled = true;
+          meta.textContent = "អស់កម្រិតសម្រាប់ថ្ងៃនេះ (0 / 2)";
+        } else if (cdLeft > 0) {
+          btn.disabled = true;
+          meta.textContent = `សូមរង់ចាំ ${cdLeft} វិនាទី... (នៅសល់ ${left} / 2 ដង)`;
+        } else {
+          btn.disabled = false;
+          meta.textContent = `នៅសល់ ${left} / 2 ដងថ្ងៃនេះ`;
+        }
+      });
+
+      document.getElementById("dailyUsed").textContent = totalUsed;
+      document.getElementById("creditsEarned").textContent = totalUsed * 2;
+    }
+
+    function watchAd(serverId) {
+      const state = loadState();
+      const now = Date.now();
+
+      if ((state.counts[serverId] || 0) >= MAX_PER_SERVER) return;
+      if ((state.cooldownUntil[serverId] || 0) > now) return;
+
+      // បើក Link ពាណិជ្ជកម្មក្នុង Tab ថ្មី
+      window.open(AD_LINKS[serverId], "_blank", "noopener");
+
+      // កត់ត្រាចំនួនដង និង Cooldown
+      state.counts[serverId] = (state.counts[serverId] || 0) + 1;
+      state.cooldownUntil[serverId] = now + COOLDOWN_SECONDS * 1000;
+      saveState(state);
+
+      // បង្ហាញកូដ SP2-...
+      const code = generateRewardCode();
+      document.getElementById("rewardCode").textContent = code;
+      document.getElementById("codeBox").classList.add("show");
+
+      updateUI();
+    }
+
+    function copyCode() {
+      const code = document.getElementById("rewardCode").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.textContent = "✅ បាន Copy រួចរាល់!";
+        setTimeout(() => (btn.textContent = "📋 Copy កូដ"), 2000);
+      });
+    }
+
+    updateUI();
+    setInterval(updateUI, 1000);
+  </script>
+</body>
+</html>
